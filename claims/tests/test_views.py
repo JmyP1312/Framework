@@ -1,11 +1,47 @@
 import pytest
+from django.contrib.auth import get_user_model
 from django.urls import reverse
-from django.views.generic import ListView, TemplateView
+from django.views.generic import CreateView, ListView, TemplateView
 
 from claims.storage import get_claim, save_claim
 
 
 pytestmark = pytest.mark.django_db(databases=["default", "claims"])
+
+
+def test_user_registration_uses_createview_and_creates_user(client):
+    response = client.get(reverse("user_register"))
+
+    assert response.status_code == 200
+    assert issubclass(response.resolver_match.func.view_class, CreateView)
+
+    response = client.post(
+        reverse("user_register"),
+        {
+            "username": "student",
+            "password1": "StrongPassword123!",
+            "password2": "StrongPassword123!",
+        },
+    )
+
+    assert response.status_code == 302
+    assert response.url == reverse("home")
+    assert get_user_model().objects.filter(username="student").exists()
+
+
+def test_user_registration_rejects_mismatched_passwords(client):
+    response = client.post(
+        reverse("user_register"),
+        {
+            "username": "student",
+            "password1": "StrongPassword123!",
+            "password2": "DifferentPassword123!",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.context["form"].errors
+    assert not get_user_model().objects.filter(username="student").exists()
 
 
 def test_homepage_opens_and_shows_recent_claim(client, claims_database, sample_claim):

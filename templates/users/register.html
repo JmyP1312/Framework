@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Регистрация пользователя — Полис{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <h1>Регистрация пользователя</h1>
+  <p class="muted">Создайте учётную запись в системе.</p>
+</section>
+
+<div class="form-card">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions">
+      <span class="help-text">Пароль будет проверен стандартной формой Django.</span>
+      <button class="button button-primary" type="submit">Зарегистрироваться</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

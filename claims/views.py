@@ -1,12 +1,14 @@
 import uuid
 from datetime import date
 
+from django.contrib.auth.forms import UserCreationForm
 from django.contrib import messages
 from django.db.models import CharField, Func, Q
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
-from django.views.generic import ListView, TemplateView
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, ListView, TemplateView
 
 from .forms import ClaimCreateForm, ClaimStatusForm
 from .models import CLAIM_STATUSES, POLICY_TYPES, InsuranceClaim, InsuranceClaimRecord
@@ -40,6 +42,12 @@ class HomeView(TemplateView):
             }
         )
         return context
+
+
+class UserRegistrationView(CreateView):
+    form_class = UserCreationForm
+    template_name = "users/register.html"
+    success_url = reverse_lazy("home")
 
 
 class BookingListView(ListView):
