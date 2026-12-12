@@ -5,3 +5,6 @@ venv/
 .env
 .DS_Store
 db/database.sqlite3
+.pytest_cache/
+__pycache__/
+*.py[cod]
