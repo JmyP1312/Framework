@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Заявки — Полис{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <h1>Страховые заявки</h1>
+  <p class="muted">Поиск и фильтрация обращений клиентов.</p>
+  <a class="button button-primary" href="{% url 'claim_create' %}">Новая заявка</a>
+</section>
+
+<form class="filter-form" method="get">
+  <div class="filter-grid">
+    <div>
+      <label for="search">Поиск</label>
+      <input id="search" name="q" value="{{ search }}" placeholder="Номер, клиент или адрес">
+    </div>
+    <div>
+      <label for="status">Статус</label>
+      <select id="status" name="status">
+        <option value="">Все статусы</option>
+        {% for key,label in statuses %}
+          <option value="{{ key }}" {% if status_filter == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="button button-primary" type="submit">Найти</button>
+  </div>
+</form>
+
+{% if claims %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Номер заявки</th><th>Заявитель</th><th>Страхование</th><th>Происшествие</th><th>Статус</th></tr>
+      </thead>
+      <tbody>
+        {% for claim in claims %}
+          <tr>
+            <td><a href="{% url 'claim_detail' claim.id %}">{{ claim.id }}</a><span class="subtext">{{ claim.created_at|slice:":10" }}</span></td>
+            <td>{{ claim.claimant }}<span class="subtext">{{ claim.phone }}</span></td>
+            <td>{{ claim.policy_label }}</td>
+            <td>{{ claim.incident_date }}<span class="subtext">{{ claim.incident_address }}</span></td>
+            <td><span class="status">{{ claim.status_label }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <section class="empty-state">
+    <h2>Заявки не найдены</h2>
+    <p>Измените параметры поиска или сбросьте фильтры.</p>
+    <a class="button" href="{% url 'claim_list' %}">Сбросить фильтры</a>
+  </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Обзор{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <h1>Страховые заявки</h1>
+  <p class="muted">Система управления обращениями клиентов.</p>
+  <a class="button button-primary" href="{% url 'claim_create' %}">Создать заявку</a>
+  <a class="button" href="{% url 'claim_list' %}">Все заявки</a>
+</section>
+
+<section aria-label="Сводка по заявкам">
+  <h2>Сводка</h2>
+  <div class="summary">
+    <div class="summary-item"><strong>{{ counts.total }}</strong><span>Всего заявок</span></div>
+    <div class="summary-item"><strong>{{ counts.new }}</strong><span>Новые</span></div>
+    <div class="summary-item"><strong>{{ counts.review }}</strong><span>На рассмотрении</span></div>
+    <div class="summary-item"><strong>{{ counts.paid }}</strong><span>Выплачено</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Последние заявки</h2>
+  {% if recent_claims %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Номер</th><th>Заявитель</th><th>Вид страхования</th><th>Дата создания</th><th>Статус</th></tr>
+        </thead>
+        <tbody>
+          {% for claim in recent_claims %}
+            <tr>
+              <td><a href="{% url 'claim_detail' claim.id %}">{{ claim.id }}</a></td>
+              <td>{{ claim.claimant }}</td>
+              <td>{{ claim.policy_label }}</td>
+              <td>{{ claim.created_at|slice:":10" }}</td>
+              <td><span class="status">{{ claim.status_label }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>Заявок пока нет. <a href="{% url 'claim_create' %}">Создайте первую заявку</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

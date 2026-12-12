@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ claim.id }} — Полис{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <a href="{% url 'claim_list' %}">Назад к заявкам</a>
+  <h1>{{ claim.id }}</h1>
+  <p class="muted">Создана {{ claim.created_at|slice:":10" }} · Статус: <span class="status">{{ claim.status_label }}</span></p>
+</section>
+
+<section class="detail-section">
+  <h2>Заявитель</h2>
+  <div class="detail-grid">
+    <div class="detail-item"><span class="detail-label">ФИО</span><strong>{{ claim.claimant }}</strong></div>
+    <div class="detail-item"><span class="detail-label">Телефон</span><strong><a href="tel:{{ claim.phone }}">{{ claim.phone }}</a></strong></div>
+    <div class="detail-item"><span class="detail-label">Электронная почта</span><strong><a href="mailto:{{ claim.email }}">{{ claim.email }}</a></strong></div>
+    <div class="detail-item"><span class="detail-label">Вид страхования</span><strong>{{ claim.policy_label }}</strong></div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <h2>Страховой случай</h2>
+  <div class="detail-grid">
+    <div class="detail-item"><span class="detail-label">Дата происшествия</span><strong>{{ claim.incident_date }}</strong></div>
+    <div class="detail-item"><span class="detail-label">Адрес</span><strong>{{ claim.incident_address }}</strong></div>
+    <div class="detail-item form-field-full"><span class="detail-label">Описание</span><p>{{ claim.description|linebreaksbr }}</p></div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <h2>Изменить статус</h2>
+  <form method="post" action="{% url 'claim_update_status' claim.id %}">
+    {% csrf_token %}
+    <div class="form-field">
+      <label for="{{ status_form.status.id_for_label }}">{{ status_form.status.label }}</label>
+      {{ status_form.status }}
+    </div>
+    <button class="button button-primary" type="submit">Сохранить статус</button>
+  </form>
+</section>
+{% endblock %}

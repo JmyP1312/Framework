@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Выплаты{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <h1>Страховые выплаты</h1>
+  <p class="muted">Выплаты связаны с заявками и хранятся в отдельной таблице SQLite.</p>
+</section>
+
+<section class="summary" aria-label="Сводка по выплатам">
+  <div class="summary-item"><strong>{{ totals.count }}</strong><span>Выплат</span></div>
+  <div class="summary-item"><strong>{{ totals.amount|floatformat:2 }}</strong><span>Общая сумма, ₽</span></div>
+</section>
+
+{% if payments %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Заявка</th><th>Получатель</th><th>Сумма, ₽</th><th>Дата выплаты</th><th>Примечание</th></tr>
+      </thead>
+      <tbody>
+        {% for payment in payments %}
+          <tr>
+            <td><a href="{% url 'claim_detail' payment.claim_id %}">{{ payment.claim_id }}</a></td>
+            <td>{{ payment.claimant }}</td>
+            <td>{{ payment.amount|floatformat:2 }}</td>
+            <td>{{ payment.paid_at }}</td>
+            <td>{{ payment.note|default:"—" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="empty-state">Выплат пока нет. Они появятся здесь после добавления записей в базу.</p>
+{% endif %}
+{% endblock %}

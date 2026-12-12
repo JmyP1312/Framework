@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Виды страхования{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <h1>Виды страхования</h1>
+  <p class="muted">Каталог страховых продуктов и число связанных с ними заявок.</p>
+</section>
+
+{% if policies %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Вид страхования</th><th>Описание</th><th>Заявок</th></tr>
+      </thead>
+      <tbody>
+        {% for policy in policies %}
+          <tr>
+            <td>{{ policy.name }}</td>
+            <td>{{ policy.description }}</td>
+            <td>{{ policy.claim_count }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="empty-state">Виды страхования пока не добавлены.</p>
+{% endif %}
+{% endblock %}

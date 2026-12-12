@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Полис — страховые заявки{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="layout header-content">
+      <a class="brand" href="{% url 'home' %}">Полис</a>
+      <nav aria-label="Основная навигация">
+        <a href="{% url 'home' %}">Главная</a>
+        <a href="{% url 'claim_list' %}">Заявки</a>
+        <a href="{% url 'policies:policy_list' %}">Виды полисов</a>
+        <a href="{% url 'payments:payment_list' %}">Выплаты</a>
+        <a class="button button-primary" href="{% url 'claim_create' %}">Новая заявка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout main-content">
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <div class="message message-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="layout">Полис — система управления страховыми заявками</div>
+  </footer>
+</body>
+</html>

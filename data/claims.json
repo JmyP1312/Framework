@@ -1,0 +1,38 @@
+[
+  {
+    "id": "CLM-2026-4A81C2F0",
+    "claimant": "Анна Смирнова",
+    "phone": "+7 (900) 123-45-67",
+    "email": "anna.smirnova@example.ru",
+    "policy_type": "auto",
+    "incident_date": "2026-10-02",
+    "incident_address": "Москва, ул. Тверская, 12",
+    "description": "После парковки обнаружена царапина на передней двери автомобиля.",
+    "status": "review",
+    "created_at": "2026-10-03T10:30+03:00"
+  },
+  {
+    "id": "CLM-2026-7B19D4E2",
+    "claimant": "Михаил Волков",
+    "phone": "+7 (921) 555-10-20",
+    "email": "m.volkov@example.ru",
+    "policy_type": "property",
+    "incident_date": "2026-10-05",
+    "incident_address": "Санкт-Петербург, Невский проспект, 48",
+    "description": "Из-за протечки повреждена отделка потолка в кухне.",
+    "status": "new",
+    "created_at": "2026-10-06T14:15+03:00"
+  },
+  {
+    "id": "CLM-2026-9F02AB73",
+    "claimant": "Елена Ким",
+    "phone": "+7 (495) 000-11-22",
+    "email": "elena.kim@example.ru",
+    "policy_type": "travel",
+    "incident_date": "2026-09-28",
+    "incident_address": "Стамбул, Турция",
+    "description": "Потребовалась медицинская помощь во время поездки.",
+    "status": "paid",
+    "created_at": "2026-09-29T09:00+03:00"
+  }
+]
